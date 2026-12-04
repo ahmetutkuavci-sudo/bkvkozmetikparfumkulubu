@@ -1,5 +1,5 @@
 // 💄 BKV Kozmetik ve Parfüm Kulübü - PWA Service Worker (v1.0)
-const CACHE_NAME = 'bkv-kozmetik-cache-v2';
+const CACHE_NAME = 'bkv-kozmetik-cache-v3';
 const STATIC_ASSETS = [
     './',
     'Logo.jpg',
@@ -25,7 +25,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys.map((key) => {
-                    if (key !== CACHE_NAME) {
+                    if (key.startsWith('bkv-kozmetik-') && key !== CACHE_NAME) {
                         console.log('[SW] Eski önbellek siliniyor:', key);
                         return caches.delete(key);
                     }

@@ -1,6 +1,49 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>
+// Veri izolasyonu: Parfüm Kulübü kayıtları "parfum:" önekiyle tutulur; diğer kulüplerle karışmaz.
+(function(){
+    function ns(real, prefix){
+        var own = function(){ var r = []; for (var i = 0; i < real.length; i++) { var k = real.key(i); if (k && k.indexOf(prefix) === 0) r.push(k.slice(prefix.length)); } return r; };
+        var api = {
+            getItem: function(k){ return real.getItem(prefix + k); },
+            setItem: function(k, v){ real.setItem(prefix + k, String(v)); },
+            removeItem: function(k){ real.removeItem(prefix + k); },
+            clear: function(){ own().forEach(function(k){ real.removeItem(prefix + k); }); },
+            key: function(i){ var o = own(); return i >= 0 && i < o.length ? o[i] : null; }
+        };
+        return new Proxy(api, {
+            get: function(t, p){
+                if (p === 'length') return own().length;
+                if (Object.prototype.hasOwnProperty.call(t, p)) return t[p];
+                if (typeof p === 'string') { var v = real.getItem(prefix + p); return v === null ? undefined : v; }
+                return undefined;
+            },
+            set: function(t, p, v){ if (typeof p === 'string') real.setItem(prefix + p, String(v)); return true; },
+            deleteProperty: function(t, p){ if (typeof p === 'string') real.removeItem(prefix + p); return true; },
+            has: function(t, p){ return Object.prototype.hasOwnProperty.call(t, p) || p === 'length' || (typeof p === 'string' && real.getItem(prefix + p) !== null); },
+            ownKeys: function(){ return own(); },
+            getOwnPropertyDescriptor: function(t, p){
+                if (typeof p === 'string' && real.getItem(prefix + p) !== null) return { value: real.getItem(prefix + p), writable: true, enumerable: true, configurable: true };
+                return undefined;
+            }
+        });
+    }
+    try {
+        var L = ns(window.localStorage, 'parfum:'), S = ns(window.sessionStorage, 'parfum:');
+        Object.defineProperty(window, 'localStorage', { get: function(){ return L; }, configurable: true });
+        Object.defineProperty(window, 'sessionStorage', { get: function(){ return S; }, configurable: true });
+    } catch (e) { console.warn('Depolama izolasyonu kurulamadı:', e); }
+    // Başka sekmeden gelen depolama olayları: yalnızca bu kulübünkiler, öneksiz anahtarla iletilir.
+    window.addEventListener('storage', function(e){
+        if (!e.isTrusted) return;
+        e.stopImmediatePropagation();
+        if (e.key && e.key.indexOf('parfum:') === 0)
+            window.dispatchEvent(new StorageEvent('storage', { key: e.key.slice(7), oldValue: e.oldValue, newValue: e.newValue, url: e.url }));
+    }, true);
+})();
+</script>
     <!-- Google Fonts: Outfit & Plus Jakarta Sans (Aero 2.0) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6018,7 +6061,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             <script>
             (function () {
                 'use strict';
-                var DB_AD = 'bkvBelgelerDB', STORE = 'belgeler', MAX = 15 * 1024 * 1024, THUMB_MAX = 1.5 * 1048576;
+                var DB_AD = 'bkvBelgelerDB_parfum', STORE = 'belgeler', MAX = 15 * 1024 * 1024, THUMB_MAX = 1.5 * 1048576;
                 var db = null, secilenDosya = null, duzenleId = null, onizUrl = null, kisaUrller = [];
                 var bulutListe = null, bulutOnbellek = false, bulutHata = null, bulutIptal = null, listeNo = 0, sonListe = [], mesgul = false;
 
