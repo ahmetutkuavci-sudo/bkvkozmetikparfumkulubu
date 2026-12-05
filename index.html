@@ -7778,7 +7778,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             // burada sadece yetki/sınıf bilgisi garanti altına alınır (şifreye dokunulmaz).
             if (adminIndex !== -1) {
                 users[adminIndex].role = 'admin';
-                if (!users[adminIndex].grade) users[adminIndex].grade = 'Öğretmen / Kurucu';
+                if (!users[adminIndex].grade) users[adminIndex].grade = 'Yazılım Sahibi';
             }
             
             localStorage.setItem('bkvUsers', JSON.stringify(users));
@@ -8057,7 +8057,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             if (gradeBadge && roleBadge) {
                 if (isFounder) {
                     gradeBadge.style.display = 'none';
-                    roleBadge.innerText = "👑 Kurucu";
+                    roleBadge.innerText = "👑 Yazılım Sahibi";
                     roleBadge.style.background = "linear-gradient(to bottom, #ffc228, #ffab00)";
                     roleBadge.style.color = "#fff";
                 } else if (isAdmin) {
@@ -8137,7 +8137,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
                 if (isFounder) {
                     // Resim 2'deki gibi Kurucu için sınıf rozeti gizlenir, tek başına turuncu Kurucu rozeti parlar
                     modernGradeBadge.style.display = 'none';
-                    modernRoleBadge.innerText = "👑 Kurucu";
+                    modernRoleBadge.innerText = "👑 Yazılım Sahibi";
                     modernRoleBadge.style.background = "#f5ac0b";
                 } else if (isAdmin) {
                     const isTeacher = grade.toLowerCase().includes('öğretmen');
@@ -8234,7 +8234,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
                             </select>
                         `;
                     } else {
-                        roleControlHtml = `<span style="font-size: 11px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 12px; font-weight: bold;">${roleText}${isKurucu ? ' (Kurucu)' : ''}</span>`;
+                        roleControlHtml = `<span style="font-size: 11px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 12px; font-weight: bold;">${roleText}${isKurucu ? ' (Yazılım Sahibi)' : ''}</span>`;
                     }
 
                     let deleteHtml = (isAdmin && (!isKurucu || isSelf)) ?
@@ -8295,7 +8295,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             }
             const kurucuEmail = 'www.ahmetutkuavci@gmail.com'.toLowerCase();
             if (email.toLowerCase() === kurucuEmail && newRole !== 'admin') {
-                showNotification("⚠️ Kurucu hesabının yetkisi değiştirilemez!", "warning");
+                showNotification("⚠️ Yazılım sahibi hesabının yetkisi değiştirilemez!", "warning");
                 updateUsersLists();
                 return;
             }
@@ -8326,7 +8326,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
         }
 
         function deleteUser(email) {
-            if (email.toLowerCase() === 'www.ahmetutkuavci@gmail.com') return showNotification("Kurucu hesabı silinemez!", "warning");
+            if (email.toLowerCase() === 'www.ahmetutkuavci@gmail.com') return showNotification("Yazılım sahibi hesabı silinemez!", "warning");
             showCustomConfirm("Kullanıcıyı Sil", `"${email}" e-postalı kullanıcıyı silmek istediğinize emin misiniz?`, () => {
                 let users = getSafeUsers();
                 users = users.filter(u => u.email.toLowerCase() !== email.toLowerCase());
@@ -11592,7 +11592,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             }
             const kurucuEmail = 'www.ahmetutkuavci@gmail.com'.toLowerCase();
             if (email.toLowerCase() === kurucuEmail && newRole !== 'admin') {
-                if (typeof showNotification === 'function') showNotification("⚠️ Kurucu hesabının yetkisi değiştirilemez!", "warning");
+                if (typeof showNotification === 'function') showNotification("⚠️ Yazılım sahibi hesabının yetkisi değiştirilemez!", "warning");
                 if (typeof updateUsersLists === 'function') updateUsersLists();
                 return;
             }
@@ -11629,7 +11629,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
 
         window.deleteUser = function(email) {
             if (email.toLowerCase() === 'www.ahmetutkuavci@gmail.com') {
-                if (typeof showNotification === 'function') showNotification("Kurucu hesabı silinemez!", "warning");
+                if (typeof showNotification === 'function') showNotification("Yazılım sahibi hesabı silinemez!", "warning");
                 return;
             }
             showCustomConfirm("Kullanıcıyı Sil", `"${email}" e-postalı kullanıcıyı silmek istediğinize emin misiniz?`, async () => {
@@ -11772,7 +11772,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             if (!user) { showNotification("⚠️ Kullanıcı bulunamadı!", "error"); return; }
             const myEmail = (sessionStorage.getItem('currentEmail') || '').toLowerCase();
             const isKurucu = email === _bkvKurucuMail, isSelf = email === myEmail;
-            if (isKurucu && !isSelf) { showNotification("⚠️ Kurucu hesabı yalnızca kendisi tarafından düzenlenebilir!", "warning"); return; }
+            if (isKurucu && !isSelf) { showNotification("⚠️ Yazılım sahibi hesabı yalnızca kendisi tarafından düzenlenebilir!", "warning"); return; }
             window.bkvMemberEditClose();
 
             const ov = document.createElement('div');
@@ -11823,7 +11823,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             if (!user) return fail('⚠️ Kullanıcı bulunamadı!');
             const myEmail = (sessionStorage.getItem('currentEmail') || '').toLowerCase();
             const isSelf = email === myEmail;
-            if (email === _bkvKurucuMail && !isSelf) return fail('⚠️ Kurucu hesabı düzenlenemez!');
+            if (email === _bkvKurucuMail && !isSelf) return fail('⚠️ Yazılım sahibi hesabı düzenlenemez!');
 
             const newName = _bkvVal('me-name').replace(/\s+/g, ' ').trim();
             const newGrade = _bkvVal('me-grade').replace(/\s+/g, ' ').trim();
@@ -11937,7 +11937,7 @@ body.theme-mocha.ui-fresh   { --fr-d:#644b37; --fr-m:#a77c5b; --fr-l:#e2cebf; --
             if (!kurucu) {
                 // Güvenlik: kurucu kaydı silinmişse otomatik oluşturulmaz ve hiçbir cihazda şifre gösterilmez.
                 // Geri yükleme Firebase konsolundan elle yapılır (users koleksiyonu, belge kimliği = e-posta).
-                console.warn("Kurucu hesabı bulut veritabanında bulunamadı. Firebase konsolundan geri yükleyin.");
+                console.warn("Yazılım sahibi hesabı bulut veritabanında bulunamadı. Firebase konsolundan geri yükleyin.");
             }
 
             window._liveUsers = userList;
